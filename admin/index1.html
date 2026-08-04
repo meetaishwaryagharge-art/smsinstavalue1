@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login – Instavalue SMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0ea5e9;
+    --primary-light: #e0f2fe;
+    --primary-dark: #0369a1;
+    --accent: #06b6d4;
+    --green: #10b981;
+    --red: #ef4444;
+    --bg: #f0f9ff;
+    --bg2: #e0f2fe;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #bae6fd;
+    --radius: 18px;
+    --shadow-lg: 0 20px 60px rgba(14,165,233,0.18);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .page-wrap {
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* ── LEFT BRAND PANEL ── */
+  .brand-panel {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 45%, #0ea5e9 100%);
+    color: white;
+    overflow: hidden;
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; animation: blobFloat 9s ease-in-out infinite; }
+  .blob1 { width: 420px; height: 420px; background: radial-gradient(circle, #38bdf8, #0ea5e9); top: -120px; right: -100px; }
+  .blob2 { width: 340px; height: 340px; background: radial-gradient(circle, #67e8f9, #22d3ee); bottom: -100px; left: -80px; animation-delay: 3s; }
+  @keyframes blobFloat {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(20px,-25px) scale(1.06); }
+  }
+  .brand-content { position: relative; z-index: 1; max-width: 460px; }
+  .brand-logo { display: flex; align-items: center; gap: 12px; font-family: 'Sora', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 48px; }
+  .brand-logo-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 11px; display: flex; align-items: center; justify-content: center; }
+  .brand-logo-icon svg { width: 22px; height: 22px; fill: white; }
+  .brand-logo span { color: #a5f3fc; }
+  .brand-content h1 { font-family: 'Sora', sans-serif; font-size: 2.3rem; font-weight: 700; line-height: 1.25; margin-bottom: 18px; }
+  .brand-content p { font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 36px; }
+  .brand-feature { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 0.92rem; color: rgba(255,255,255,0.9); }
+  .brand-feature .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; flex-shrink: 0; box-shadow: 0 0 0 4px rgba(52,211,153,0.25); }
+
+  /* ── RIGHT LOGIN PANEL ── */
+  .login-panel {
+    width: 460px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: var(--bg);
+  }
+  .login-card {
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 34px;
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.6s ease both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .login-head { text-align: center; margin-bottom: 30px; }
+  .login-head h2 { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--text); margin-bottom: 6px; }
+  .login-head p { font-size: 0.88rem; color: var(--text-muted); }
+
+  .form-label { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .form-control {
+    border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 14px;
+    font-size: 0.92rem; font-family: inherit;
+  }
+  .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14,165,233,0.15); }
+  .input-group .form-control { border-right: none; }
+  .input-group-text { background: white; border: 1.5px solid var(--border); border-left: none; cursor: pointer; color: var(--text-muted); }
+  .input-group:focus-within .form-control, .input-group:focus-within .input-group-text { border-color: var(--primary); }
+
+  .btn-login {
+    width: 100%; padding: 12px; border-radius: 10px; border: none;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white; font-weight: 700; font-size: 0.95rem; font-family: inherit;
+    box-shadow: 0 4px 20px rgba(14,165,233,0.35); transition: all 0.2s;
+  }
+  .btn-login:hover { transform: translateY(-1px); box-shadow: 0 8px 26px rgba(14,165,233,0.45); }
+  .btn-login:disabled { opacity: 0.7; transform: none; }
+
+  .alert-error {
+    background: #fef2f2; border: 1.5px solid #fecaca; color: #b91c1c;
+    border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; display: none;
+    align-items: center; gap: 8px; margin-bottom: 16px;
+  }
+  .alert-error.show { display: flex; }
+
+  .hint-box {
+    background: var(--primary-light); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; font-size: 0.8rem; color: var(--primary-dark); margin-top: 22px; line-height: 1.6;
+  }
+  .hint-box code { background: white; padding: 1px 6px; border-radius: 5px; font-size: 0.78rem; }
+
+  .form-check-label { font-size: 0.85rem; color: var(--text-muted); }
+  .forgot-link { font-size: 0.85rem; color: var(--primary); text-decoration: none; font-weight: 600; }
+  .forgot-link:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .brand-panel { display: none; }
+    .login-panel { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- BRAND PANEL -->
+  <div class="brand-panel">
+    <div class="hero-bg-blobs">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+    </div>
+    <div class="brand-content">
+      <div class="brand-logo">
+        <div class="brand-logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        </div>
+        Instavalue <span>SMS</span>
+      </div>
+      <h1>Enquiry Dashboard Admin Panel</h1>
+      <p>Sign in to view, track and manage every enquiry submitted through your website's contact and marketing forms — all in one place.</p>
+      <div class="brand-feature"><span class="dot"></span> Real-time enquiry tracking, no server required</div>
+      <div class="brand-feature"><span class="dot"></span> Filter, search and export enquiries to CSV</div>
+      <div class="brand-feature"><span class="dot"></span> Update status as leads move through your pipeline</div>
+    </div>
+  </div>
+
+  <!-- LOGIN PANEL -->
+  <div class="login-panel">
+    <div class="login-card">
+      <div class="login-head">
+        <h2>Welcome back</h2>
+        <p>Sign in to access your enquiry dashboard</p>
+      </div>
+
+      <div class="alert-error" id="loginError">
+        <span>⚠️</span><span id="loginErrorText">Invalid username or password.</span>
+      </div>
+
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-control" id="username" placeholder="admin" autocomplete="username" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="password" placeholder="••••••••" autocomplete="current-password" required>
+            <span class="input-group-text" onclick="togglePassword()" id="toggleIcon">👁️</span>
+          </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe">
+            <label class="form-check-label" for="rememberMe">Keep me signed in</label>
+          </div>
+          <a href="#" class="forgot-link" onclick="return showResetInfo()">Forgot?</a>
+        </div>
+        <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+      </form>
+
+      <div class="hint-box">
+        First time here? Default login is <code>admin</code> / <code>instavalue@2026</code>.
+        You can change this anytime from <b>Settings</b> inside the dashboard.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const AUTH_KEY = 'instavalue_admin_auth';
+  const SESSION_KEY = 'instavalue_admin_session';
+
+  // Seed default admin credentials on first run (only if none exist yet)
+  (function seedAuth() {
+    if (!localStorage.getItem(AUTH_KEY)) {
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ username: 'admin', password: 'instavalue@2026' }));
+    }
+  })();
+
+  // If already logged in (valid session), skip straight to dashboard
+  (function checkExistingSession() {
+    const session = JSON.parse(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || 'null');
+   if (session && session.loggedIn) {
+  window.location.href = 'dashboard.html'; // Ensure this points to dashboard.html
+}
+  })();
+
+  function togglePassword() {
+    const pw = document.getElementById('password');
+    const icon = document.getElementById('toggleIcon');
+    if (pw.type === 'password') { pw.type = 'text'; icon.textContent = '🙈'; }
+    else { pw.type = 'password'; icon.textContent = '👁️'; }
+  }
+
+  function showResetInfo() {
+    alert('To reset your login, clear this site\'s data/localStorage in your browser, then reload this page — the default admin / instavalue@2026 login will be restored.');
+    return false;
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const remember = document.getElementById('rememberMe').checked;
+    const errBox = document.getElementById('loginError');
+    const errText = document.getElementById('loginErrorText');
+    const btn = document.getElementById('loginBtn');
+
+    const stored = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}');
+
+    btn.disabled = true;
+    btn.textContent = 'Signing in...';
+
+    setTimeout(() => {
+      if (username === stored.username && password === stored.password) {
+        const sessionData = JSON.stringify({ loggedIn: true, username, since: Date.now() });
+        if (remember) {
+          localStorage.setItem(SESSION_KEY, sessionData);
+        } else {
+          sessionStorage.setItem(SESSION_KEY, sessionData);
+        }
+        window.location.href = 'dashboard.html';
+      } else {
+        errText.textContent = 'Invalid username or password. Please try again.';
+        errBox.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    }, 400);
+
+    return false;
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- enquiries ---
+    // Anyone on the website may CREATE an enquiry (the public forms
+    // need this). Reading / editing / deleting is what the dashboard
+    // does.
+    match /enquiries/{doc} {
+
+      allow create: if request.resource.data.keys().hasAll(['fname','email','phone','service'])
+                    && request.resource.data.fname is string
+                    && request.resource.data.fname.size() > 0
+                    && request.resource.data.fname.size() < 100
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() < 200
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() < 40
+                    && request.resource.data.get('message', '').size() < 5000;
+
+      // ===================================================================
+      // OPTION A — GET IT LIVE TODAY (what the current code expects)
+      // WARNING: this makes every customer name, email and phone number
+      // readable by anyone who knows the project ID. Use only briefly.
+      allow read, update, delete: if true;
+
+      // -------------------------------------------------------------------
+      // OPTION B — SECURE (recommended). Comment out Option A above,
+      // uncomment the line below, and switch the admin login to Firebase
+      // Auth (see README-DEPLOY.md, step 7).
+      // allow read, update, delete: if request.auth != null;
+      // ===================================================================
+    }
+
+    // Everything else denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
